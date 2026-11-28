@@ -1,220 +1,949 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STUDIO X7 | كنزي — إستوديو الإبداع الرقمي</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #08080a;
-      --card: #111115;
-      --border: #242429;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #f59e0b;
-      --glow: rgba(245, 158, 11, 0.22);
-    }
-    body.cool {
-      --accent: #38bdf8;
-      --glow: rgba(56, 189, 248, 0.22);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; transition: 0.4s ease; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDIO X7 | إستوديو الإبداع الرقمي</title>
+    
+    <!-- استيراد خطوط عربية عصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات الخطوط والألوان المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-    /* الشريط العلوي */
-    header {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
-      padding: 18px 8%; border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(8, 8, 10, 0.92); backdrop-filter: blur(12px);
-    }
-    .logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); letter-spacing: 1px; }
-    nav { display: flex; gap: 20px; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
-    nav a:hover { color: var(--accent); }
-    .btn {
-      background: var(--accent); color: #000; border: none; padding: 10px 22px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none;
-      display: inline-block; transition: 0.3s; font-size: 0.95rem;
-    }
-    .btn:hover { opacity: 0.88; transform: translateY(-2px); }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 10px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: 0.3s;
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    <style>
+        /* متغيرات الألوان التفاعلية للتبديل بين الذهبي السينمائي والأزرق السماوي */
+        :root {
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --accent-glow: rgba(245, 158, 11, 0.25);
+            --accent-soft: rgba(245, 158, 11, 0.12);
+            --accent-border: rgba(245, 158, 11, 0.35);
+            --accent-text: #fbbf24;
+        }
 
-    /* الواجهة الرئيسية */
-    .hero {
-      text-align: center; padding: 90px 8% 70px;
-      background: radial-gradient(circle at center, var(--glow), transparent 65%);
-    }
-    .badge {
-      display: inline-block; padding: 6px 18px; border-radius: 50px;
-      background: var(--card); border: 1px solid var(--accent); color: var(--accent);
-      font-size: 0.9rem; margin-bottom: 20px; font-weight: 700;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; margin-bottom: 15px; line-height: 1.3; }
-    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 30px; font-size: 1.1rem; }
-    .hero-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        [data-theme="cyan"] {
+            --accent: #06b6d4;
+            --accent-hover: #0891b2;
+            --accent-glow: rgba(6, 182, 212, 0.25);
+            --accent-soft: rgba(6, 182, 212, 0.12);
+            --accent-border: rgba(6, 182, 212, 0.35);
+            --accent-text: #22d3ee;
+        }
 
-    /* الإحصائيات */
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 15px; padding: 20px 8%; max-width: 1000px; margin: 0 auto;
-    }
-    .stat-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px; text-align: center;
-    }
-    .stat-box h2 { color: var(--accent); font-size: 2rem; font-weight: 900; }
-    .stat-box span { color: var(--muted); font-size: 0.9rem; }
+        body {
+            background-color: #07090e;
+            color: #f3f4f6;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
 
-    /* الأقسام العامة */
-    section.block { padding: 70px 8%; }
-    .sec-title { text-align: center; margin-bottom: 45px; }
-    .sec-title h2 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
-    .sec-title p { color: var(--muted); }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; transition: 0.3s;
-    }
-    .card:hover { border-color: var(--accent); transform: translateY(-6px); }
-    .card-body { padding: 24px; }
-    .card h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.25rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+        /* شبكة الخلفية السينمائية المتحركة */
+        .cinematic-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+        }
 
-    /* بطاقات معرض الأعمال */
-    .work-thumb {
-      height: 170px; background: linear-gradient(135deg, #18181f, #0d0d12);
-      display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--border); color: var(--accent);
-      font-weight: 900; font-size: 1.2rem; letter-spacing: 1px;
-    }
-    .tag {
-      display: inline-block; font-size: 0.8rem; color: var(--accent);
-      background: rgba(245, 158, 11, 0.1); padding: 3px 10px; border-radius: 6px; margin-bottom: 10px;
-    }
+        /* تأثيرات الإضاءة المحيطة */
+        .ambient-orb {
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            transition: background 0.5s ease;
+        }
 
-    /* قسم التواصل */
-    .contact-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-      padding: 45px 25px; text-align: center; max-width: 800px; margin: 0 auto;
-    }
-    .social-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 25px; }
+        /* فئات مساعدة مرتبطة بالمتغيرات */
+        .accent-bg {
+            background-color: var(--accent);
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .accent-bg:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+        .accent-text {
+            color: var(--accent-text);
+            transition: color 0.3s ease;
+        }
+        .accent-border {
+            border-color: var(--accent-border);
+            transition: border-color 0.3s ease;
+        }
+        .accent-soft-bg {
+            background-color: var(--accent-soft);
+            transition: background-color 0.3s ease;
+        }
 
-    footer {
-      text-align: center; padding: 30px 8%; border-top: 1px solid var(--border);
-      color: var(--muted); margin-top: 40px; font-size: 0.95rem;
-    }
-    footer strong { color: var(--accent); }
-  </style>
+        /* تخصيص شريط التمرير Range Input */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 2px solid #07090e;
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: transform 0.15s ease, background-color 0.3s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* تأثير بطاقات الزجاج السينمائي */
+        .glass-panel {
+            background: rgba(17, 21, 32, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* رسوم فنية مولّدة بـ CSS لمعرض الأعمال ومختبر الألوان */
+        .art-portrait {
+            background: radial-gradient(circle at 70% 30%, #f59e0b 0%, #78350f 35%, #0f172a 85%);
+        }
+        .art-sports {
+            background: linear-gradient(135deg, #06b6d4 0%, #1e3a8a 45%, #090d16 90%);
+        }
+        .art-reels {
+            background: radial-gradient(circle at 30% 75%, #e11d48 0%, #4c1d95 45%, #090d16 90%);
+        }
+        .art-neon {
+            background: linear-gradient(45deg, #10b981 0%, #064e3b 40%, #090d16 90%);
+        }
+        .art-cinema {
+            background: radial-gradient(circle at 50% 20%, #fbbf24 0%, #92400e 40%, #05070a 85%);
+        }
+        .art-cyber {
+            background: linear-gradient(160deg, #3b82f6 0%, #312e81 50%, #05070a 95%);
+        }
+
+        /* حركة نبض خفيفة */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-500/30 selection:text-white">
 
-  <header>
-    <div class="logo">STUDIO X7</div>
-    <nav>
-      <a href="#services">الخدمات</a>
-      <a href="#works">الأعمال</a>
-      <a href="#contact">تواصل معي</a>
-    </nav>
-    <button class="btn" onclick="document.body.classList.toggle('cool')">تبديل الإضاءة</button>
-  </header>
+    <!-- إشعار عائم (Toast Notification) بديل أنيق لـ alert() -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <section class="hero">
-    <div class="badge">تم إنشاؤه بواسطة كنزي</div>
-    <h1>إستوديو الإبداع البصري والتصميم الرقمي</h1>
-    <p>نحوّل الأفكار والصور إلى تجربة بصرية سينمائية عالية الدقة، مع تصميم واجهات ومحتوى رقمي متكامل.</p>
-    <div class="hero-actions">
-      <a href="#works" class="btn">استكشف الأعمال</a>
-      <a href="#contact" class="btn-outline">تواصل معي</a>
-    </div>
-  </section>
+    <!-- 1. شريط التنقل العلوي الثابت (Sticky Top Navigation) -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار (Brand Logo) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl accent-bg flex items-center justify-center text-gray-950 font-black text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        X7
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-black text-lg tracking-wider text-white leading-none">STUDIO X7</span>
+                        <span class="text-xs text-gray-400 font-medium mt-1">إستوديو الإبداع الرقمي</span>
+                    </div>
+                </a>
 
-  <div class="stats">
-    <div class="stat-box"><h2>4K / 8K</h2><span>دقة معالجة الصور</span></div>
-    <div class="stat-box"><h2>+50</h2><span>مشروع وتصميم منجز</span></div>
-    <div class="stat-box"><h2>100%</h2><span>هوية بصرية مخصصة</span></div>
-  </div>
+                <!-- روابط التنقل (Desktop Links) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-300">
+                    <a href="#home" class="hover:text-white transition-colors py-2">الرئيسية</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors py-2">الأعمال</a>
+                    <a href="#tools" class="hover:text-white transition-colors py-2">الأدوات</a>
+                    <button onclick="openContactModal()" class="hover:text-white transition-colors py-2">تواصل</button>
+                </nav>
 
-  <section id="services" class="block">
-    <div class="sec-title">
-      <h2>الخدمات الإبداعية</h2>
-      <p>حلول متكاملة لصناعة المحتوى والهوية الرقمية</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="card-body">
-          <h3>المعالجة السينمائية للصور</h3>
-          <p>تحسين جودة البورتريه والصور الرياضية، ضبط الإضاءة والظلال والتباين بأسلوب احترافي.</p>
+                <!-- أزرار التحكم (Theme Toggle + Mobile Menu) -->
+                <div class="flex items-center gap-3">
+                    <!-- زر تبديل السمة التفاعلي (Golden Amber vs Cool Cyan) -->
+                    <button id="theme-toggle-btn" onclick="toggleAccentTheme()" 
+                        class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-bold transition-all"
+                        title="تبديل الإضاءة السينمائية">
+                        <span id="theme-dot" class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b]"></span>
+                        <span id="theme-label" class="text-gray-200">ذهبي دافئ</span>
+                    </button>
+
+                    <!-- زر تواصل سريع -->
+                    <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl accent-bg text-gray-950 font-heading font-bold text-sm">
+                        <span>ابدأ مشروعك</span>
+                    </button>
+
+                    <!-- زر القائمة للهواتف -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <h3>صناعة المحتوى القصير</h3>
-          <p>مونتاج وتصميم مقاطع فيديو قصيرة بأسلوب بصري جذاب يحقق أعلى نسبة مشاهدة وتفاعل.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <h3>تصميم المواقع والواجهات</h3>
-          <p>بناء مواقع تعريفية عصرية متجاوبة تعمل بسلاسة وسرعة على الهواتف والحواسيب.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="works" class="block">
-    <div class="sec-title">
-      <h2>معرض الأعمال المختارة</h2>
-      <p>نماذج من المشاريع والتصاميم الحديثة</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="work-thumb">CINEMATIC PORTRAIT</div>
-        <div class="card-body">
-          <span class="tag">تعديل بصري</span>
-          <h3>بورتريه الإضاءة الذهبية</h3>
-          <p>معالجة ألوان دافئة وتباين عميق مع رفع الدقة إلى 4K.</p>
+        <!-- قائمة التنقل للهواتف -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0b0e17] px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 font-bold">الرئيسية</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 font-bold">الأعمال</a>
+            <a href="#tools" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 font-bold">الأدوات</a>
+            <button onclick="toggleMobileMenu(); openContactModal();" class="w-full text-right px-4 py-2.5 rounded-xl accent-text font-bold hover:bg-white/5">تواصل معنا</button>
         </div>
-      </div>
-      <div class="card">
-        <div class="work-thumb">SPORTS EDITION</div>
-        <div class="card-body">
-          <span class="tag">تصميم رياضي</span>
-          <h3>بوسترات اللاعبين والمباريات</h3>
-          <p>تصميم جرافيكي عالي التباين مخصص لمنصات التواصل الاجتماعي.</p>
+    </header>
+
+    <!-- 2. قسم البداية السينمائي (Hero Section) -->
+    <section id="home" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden pt-10 pb-20">
+        <!-- خلفية الشبكة والإضاءة -->
+        <div class="absolute inset-0 cinematic-grid pointer-events-none"></div>
+        <div class="absolute -top-24 right-1/4 w-[500px] h-[500px] rounded-full ambient-orb blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[450px] h-[450px] rounded-full ambient-orb blur-3xl opacity-70 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- شارة علوية -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full accent-soft-bg border accent-border mb-4 animate-float">
+                <span class="w-2 h-2 rounded-full accent-bg animate-ping"></span>
+                <span class="text-xs sm:text-sm font-bold accent-text tracking-wide">إنتاج بصري • تصحيح ألوان • تصاميم احترافية 4K/8K</span>
+            </div>
+
+            <!-- شارة التوقيع الإبداعي في الواجهة الرئيسية -->
+            <div class="mb-7">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-heading font-bold text-gray-200 shadow-lg">
+                    <span class="accent-text">✦</span>
+                    <span>تم إنشاؤه بواسطة كنزي</span>
+                    <span class="accent-text">✦</span>
+                </span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight tracking-tight mb-6">
+                نصنع المحتوى البصري
+                <span class="block mt-2 accent-text">بأسلوب سينمائي</span>
+            </h1>
+
+            <!-- الوصف الفرعي -->
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-gray-400 leading-relaxed mb-10 font-normal">
+                نحوّل اللقطات العادية والأفكار الرقمية إلى تجارب بصرية عالية التباين تشد الانتباه من الثانية الأولى، مع أدوات تفاعلية لمعالجة الألوان وتخطيط المحتوى.
+            </p>
+
+            <!-- أزرار الدعوة لاتخاذ إجراء (CTAs) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-2xl accent-bg text-gray-950 font-heading font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 shadow-xl">
+                    <span>استكشف الأعمال</span>
+                    <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <a href="#color-lab" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-panel hover:bg-white/10 text-white font-heading font-bold text-base sm:text-lg flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                    <span>جرب أداة تعديل الصور</span>
+                </a>
+            </div>
+
+            <!-- شريط إحصائيات سريع -->
+            <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-16 pt-8 border-t border-white/10">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-heading font-black text-white">+180</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">مشروع سينمائي</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-heading font-black accent-text">8K RAW</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">دقة المعالجة</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-heading font-black text-white">99%</div>
+                    <div class="text-xs sm:text-sm text-gray-400 mt-1">تفاعل بصري</div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="work-thumb">WEB IDENTITY</div>
-        <div class="card-body">
-          <span class="tag">تطوير ويب</span>
-          <h3>منصة STUDIO X7</h3>
-          <p>واجهة موقع تفاعلية تدعم الوضع الليلي وتبديل الإضاءة.</p>
+    </section>
+
+    <!-- 3. قسم معرض الأعمال (Showcase / Portfolio Gallery) -->
+    <section id="portfolio" class="py-20 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم وأزرار الفلترة -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest accent-text">معرض الإنتاج</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">أحدث الأعمال البصرية</h2>
+                </div>
+
+                <!-- أزرار التصفية (Filter Tabs) -->
+                <div id="filter-tabs" class="flex flex-wrap gap-2">
+                    <button onclick="filterPortfolio('all', this)" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-bold accent-bg text-gray-950 transition-all">الكل</button>
+                    <button onclick="filterPortfolio('portrait', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">بورتريه سينمائي</button>
+                    <button onclick="filterPortfolio('sports', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">تصاميم رياضية</button>
+                    <button onclick="filterPortfolio('reels', this)" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all">فيديوهات قصيرة</button>
+                </div>
+            </div>
+
+            <!-- شبكة البطاقات التفاعلية (6 بطاقات) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم توليد البطاقات ديناميكيًا عبر JavaScript لسهولة التفاعل والمعاينة -->
+            </div>
         </div>
-      </div>
+    </section>
+
+    <!-- 4 & 5. قسم الأدوات التفاعلية (مختبر التعديل السينمائي + مخطط النشر الذكي) -->
+    <section id="tools" class="py-20 relative border-t border-white/5 bg-[#090c14]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+            <!-- 4. مختبر التعديل السينمائي (Cinematic Color & Contrast Lab) -->
+            <div id="color-lab" class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg accent-soft-bg accent-text text-xs font-bold mb-2">
+                            <span>أداة تفاعلية حية</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">مختبر التعديل السينمائي (Color & Contrast Lab)</h2>
+                        <p class="text-gray-400 text-sm mt-1">حرّك المؤشرات لمشاهدة تأثير التباين والإضاءة الدافئة والظلال الباردة على المشهد مباشرة.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="resetColorLab()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-bold text-gray-300 transition-all">
+                            إعادة ضبط
+                        </button>
+                        <button onclick="copyColorPreset()" class="px-4 py-2.5 rounded-xl accent-bg text-gray-950 font-heading font-bold text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                            </svg>
+                            <span>نسخ الإعدادات</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- لوحة المعاينة البصرية (Visual Preview Frame) -->
+                    <div class="lg:col-span-7">
+                        <div class="relative rounded-2xl overflow-hidden border border-white/15 aspect-video bg-black shadow-2xl group">
+                            <!-- المشهد السينمائي المصمم بالـ CSS والـ SVG -->
+                            <div id="lab-preview-canvas" class="w-full h-full relative transition-all duration-150 flex items-center justify-center"
+                                 style="background: radial-gradient(circle at 65% 30%, #f59e0b 0%, #9a3412 30%, #0f172a 75%, #020617 100%);">
+                                
+                                <!-- عناصر مشهد جبال وغروب سينمائي -->
+                                <svg class="w-full h-full object-cover" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+                                    <defs>
+                                        <linearGradient id="sunGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/>
+                                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.2"/>
+                                        </linearGradient>
+                                        <linearGradient id="mountainBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#1e293b"/>
+                                            <stop offset="100%" stop-color="#090d16"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- قرص الإضاءة -->
+                                    <circle cx="530" cy="145" r="68" fill="url(#sunGlow)"/>
+                                    <!-- خطوط أفقية سينمائية -->
+                                    <path d="M0,310 L180,190 L340,280 L510,160 L690,260 L800,210 L800,450 L0,450 Z" fill="url(#mountainBack)" opacity="0.85"/>
+                                    <path d="M0,350 L140,260 L290,340 L460,230 L640,330 L800,275 L800,450 L0,450 Z" fill="#05070c"/>
+                                    <!-- شخصية / عنصر بؤري في المقدمة -->
+                                    <circle cx="385" cy="245" r="14" fill="#030508"/>
+                                    <path d="M362,320 Q385,262 408,320 Z" fill="#030508"/>
+                                </svg>
+
+                                <!-- طبقة تلوين ديناميكية للدفء والبرودة -->
+                                <div id="lab-color-overlay" class="absolute inset-0 pointer-events-none mix-blend-overlay transition-all duration-150"></div>
+
+                                <!-- إطار معلومات الكاميرا السينمائية (HUD) -->
+                                <div class="absolute top-4 right-4 left-4 flex items-center justify-between text-[11px] font-mono text-white/80 pointer-events-none">
+                                    <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur-md border border-white/10">REC • 4K 60FPS</span>
+                                    <span class="px-2.5 py-1 rounded bg-black/60 backdrop-blur-md border border-white/10">ISO 400 • f/1.4 • 35mm</span>
+                                </div>
+
+                                <div class="absolute bottom-4 right-4 left-4 flex items-center justify-between text-xs text-white/90 pointer-events-none">
+                                    <span id="lab-status-badge" class="px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/10 font-bold">
+                                        معاينة حية: إضاءة ذهبية متوازنة
+                                    </span>
+                                    <span class="font-mono text-[11px] bg-black/60 px-2.5 py-1 rounded">LUT: X7-CINEMA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- لوحة التحكم بالمؤشرات (Sliders) -->
+                    <div class="lg:col-span-5 space-y-5 bg-black/30 p-6 rounded-2xl border border-white/5">
+                        <!-- التباين Contrast -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-gray-200">التباين السينمائي (Contrast)</span>
+                                <span id="val-contrast" class="accent-text font-mono">115%</span>
+                            </div>
+                            <input type="range" id="slider-contrast" min="70" max="170" value="115" class="w-full" oninput="updateColorLab()">
+                        </div>
+
+                        <!-- الدفء الذهبي Warmth / Golden Glow -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-gray-200">الوهج الذهبي الدافئ (Golden Glow)</span>
+                                <span id="val-warmth" class="accent-text font-mono">+20%</span>
+                            </div>
+                            <input type="range" id="slider-warmth" min="0" max="80" value="20" class="w-full" oninput="updateColorLab()">
+                        </div>
+
+                        <!-- الظلال الباردة Cool Shadow -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-gray-200">الظلال الباردة (Cool Shadow)</span>
+                                <span id="val-cool" class="accent-text font-mono">10%</span>
+                            </div>
+                            <input type="range" id="slider-cool" min="0" max="80" value="10" class="w-full" oninput="updateColorLab()">
+                        </div>
+
+                        <!-- الحدة والتشبع Sharpness & Saturation -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-gray-200">الحدة وعمق الألوان (Sharpness)</span>
+                                <span id="val-sharpness" class="accent-text font-mono">120%</span>
+                            </div>
+                            <input type="range" id="slider-sharpness" min="80" max="165" value="120" class="w-full" oninput="updateColorLab()">
+                        </div>
+
+                        <!-- أزرار إعدادات مسبقة سريعة (Quick Presets) -->
+                        <div class="pt-3 border-t border-white/10">
+                            <span class="block text-xs text-gray-400 mb-2.5 font-bold">قوالب لونية جاهزة للتجربة:</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="applyPreset(135, 45, 5, 130, 'غروب ذهبي')" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-amber-300 border border-amber-500/20 transition-all">غروب ذهبي</button>
+                                <button onclick="applyPreset(140, 0, 50, 125, 'ليل نيون بارد')" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-cyan-300 border border-cyan-500/20 transition-all">ليل نيون</button>
+                                <button onclick="applyPreset(155, 10, 15, 145, 'تباين درامي')" class="py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-gray-200 border border-white/15 transition-all">تباين درامي</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. مخطط النشر الذكي (Content Schedule & Engagement Planner) -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-bold accent-text uppercase tracking-wider">إدارة الإنتاج</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">مخطط النشر الذكي (Smart Schedule)</h2>
+                        <p class="text-gray-400 text-sm mt-1">أضف أفكار المنشورات وحدد أوقات الذروة المقترحة لجدولة محتواك البصري.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-black/40 px-4 py-2.5 rounded-2xl border border-white/10">
+                        <span class="text-xs text-gray-400">نسبة الإنجاز:</span>
+                        <span id="planner-progress" class="font-heading font-black text-lg accent-text">1 / 3</span>
+                    </div>
+                </div>
+
+                <!-- نموذج إضافة فكرة منشور جديد -->
+                <form onsubmit="addScheduleItem(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-8 bg-black/30 p-4 rounded-2xl border border-white/10">
+                    <div class="md:col-span-6">
+                        <input type="text" id="post-title-input" required placeholder="اكتب فكرة المنشور أو الفيديو (مثلاً: ريلز كواليس التصوير الليلي)..." 
+                            class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div class="md:col-span-3">
+                        <select id="post-time-select" class="w-full px-4 py-3 rounded-xl bg-[#111520] border border-white/10 text-gray-200 text-sm focus:outline-none">
+                            <option value="20:30 • ذروة المساء">20:30 • ذروة المساء 🔥</option>
+                            <option value="21:45 • تفاعل ليلي">21:45 • تفاعل ليلي ✨</option>
+                            <option value="17:00 • فترة العصر">17:00 • فترة العصر ⚡</option>
+                            <option value="13:30 • استراحة الظهيرة">13:30 • استراحة الظهيرة ☀️</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="submit" class="w-full h-full py-3 px-5 rounded-xl accent-bg text-gray-950 font-heading font-extrabold text-sm flex items-center justify-center gap-2">
+                            <span>+ إضافة للمخطط</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- قائمة المهام والمواعيد المجدولة -->
+                <div id="schedule-list" class="space-y-3">
+                    <!-- يتم تعبئتها عبر JavaScript -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. التذييل الأنيق (Sleek Footer) -->
+    <footer class="border-t border-white/10 bg-[#05070b] py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center text-gray-950 font-black text-base">X7</div>
+                    <div>
+                        <span class="font-heading font-bold text-white">STUDIO X7</span>
+                        <p class="text-xs text-gray-500">صناعة المحتوى البصري والتصميم السينمائي الرقمي</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6 text-sm text-gray-400">
+                    <a href="#home" class="hover:text-white transition-colors">الرئيسية</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">الأعمال</a>
+                    <a href="#color-lab" class="hover:text-white transition-colors">مختبر الألوان</a>
+                    <button onclick="openContactModal()" class="hover:text-white transition-colors">تواصل معنا</button>
+                </div>
+
+                <div class="flex flex-col items-center md:items-end gap-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full accent-soft-bg border accent-border">
+                        <span class="w-2 h-2 rounded-full accent-bg"></span>
+                        <span class="text-xs sm:text-sm font-heading font-bold accent-text">تمت انشاؤه بواسطة كنزي</span>
+                    </div>
+                    <p class="text-xs text-gray-500">
+                        © 2026 STUDIO X7. جميع الحقوق محفوظة • تمت انشاؤه بواسطة كنزي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة معاينة العمل المكبّرة (Portfolio Lightbox Modal) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel max-w-2xl w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl transform transition-all">
+            <div id="lightbox-visual" class="h-64 sm:h-80 w-full relative flex items-center justify-center p-6">
+                <button onclick="closeLightbox()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center border border-white/15 transition-colors">
+                    ✕
+                </button>
+                <span id="lightbox-badge" class="absolute top-4 right-4 px-3 py-1 rounded-lg bg-black/70 text-xs font-mono font-bold accent-text border border-white/10">4K HDR</span>
+                <div id="lightbox-art-icon" class="text-white/90"></div>
+            </div>
+            <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="lightbox-category" class="text-xs font-bold accent-text">تصنيف العمل</span>
+                    <span id="lightbox-specs" class="text-xs font-mono text-gray-400">SONY FX3 • 24FPS</span>
+                </div>
+                <h3 id="lightbox-title" class="text-2xl font-black text-white mb-3">عنوان المشروع</h3>
+                <p id="lightbox-desc" class="text-gray-300 text-sm leading-relaxed mb-6">وصف تفصيلي للمشروع السينمائي وتقنيات الإضاءة وتصحيح الألوان المستخدمة.</p>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeLightbox()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-bold text-white">إغلاق المعاينة</button>
+                    <button onclick="closeLightbox(); openContactModal();" class="px-5 py-2.5 rounded-xl accent-bg text-gray-950 font-heading font-bold text-sm">اطلب عملًا مشابهًا</button>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <section id="contact" class="block">
-    <div class="contact-box">
-      <h2>هل لديك مشروع أو فكرة؟</h2>
-      <p style="color: var(--muted); margin-top: 10px;">تواصل معي مباشرة عبر منصات التواصل الاجتماعي</p>
-      <div class="social-links">
-        <a href="https://www.tiktok.com/" target="_blank" class="btn">تيك توك</a>
-        <a href="https://www.instagram.com/" target="_blank" class="btn-outline">إنستغرام</a>
-      </div>
+    <!-- نافذة التواصل السريع (Contact Modal) -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl relative">
+            <button onclick="closeContactModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center">
+                ✕
+            </button>
+            <span class="text-xs font-bold accent-text">تواصل مباشر</span>
+            <h3 class="text-2xl font-black text-white mt-1 mb-2">لنصنع مشروعك القادم</h3>
+            <p class="text-sm text-gray-400 mb-6">أرسل تفاصيل فكرتك وسيتواصل معك فريق الإستوديو خلال ساعات.</p>
+
+            <form onsubmit="submitContactForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">الاسم الكامل</label>
+                    <input type="text" required placeholder="أدخل اسمك..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">نوع المشروع</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-[#111520] border border-white/10 text-gray-200 text-sm focus:outline-none">
+                        <option>تصوير ومونتاج فيديو سينمائي</option>
+                        <option>تصميم بوسترات رياضية وإعلانية</option>
+                        <option>جلسة بورتريه وتصحيح ألوان</option>
+                        <option>إدارة محتوى ريلز متكاملة</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 mb-1.5">تفاصيل إضافية</label>
+                    <textarea rows="3" required placeholder="اشرح باختصار رؤيتك للمشروع..." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl accent-bg text-gray-950 font-heading font-extrabold text-sm shadow-lg">
+                    إرسال الطلب الآن
+                </button>
+            </form>
+        </div>
     </div>
-  </section>
 
-  <footer>
-    جميع الحقوق محفوظة © 2026 — <strong>تم إنشاؤه بواسطة كنزي</strong>
-  </footer>
+    <!-- المنطق البرمجي التفاعلي (JavaScript) -->
+    <script>
+        // 1. بيانات معرض الأعمال (Portfolio Data)
+        const portfolioItems = [
+            {
+                id: 1,
+                title: "ظلال المدينة الذهبية",
+                category: "portrait",
+                categoryLabel: "بورتريه سينمائي",
+                resolution: "8K RAW",
+                specs: "85mm f/1.2 • إضاءة طبيعية دافئة",
+                artClass: "art-portrait",
+                description: "جلسة تصوير بورتريه ليلي مع معالجة لونية تبرز التباين بين الإضاءة الذهبية الدافئة والظلال العميقة لإبراز ملامح الشخصية بأسلوب الأفلام السينمائية."
+            },
+            {
+                id: 2,
+                title: "ليلة الأبطال — بوستر رسمي",
+                category: "sports",
+                categoryLabel: "تصاميم رياضية",
+                resolution: "4K UHD",
+                specs: "دمج بصري • مؤثرات إضاءة حركية",
+                artClass: "art-sports",
+                description: "تصميم إعلاني رياضي عالي الطاقة يعتمد على الإضاءة الزرقاء الحادة وتأثيرات الغبار والسرعة لإبراز اللحظة الحاسمة قبل انطلاق المباراة."
+            },
+            {
+                id: 3,
+                title: "إيقاع الشارع السريع",
+                category: "reels",
+                categoryLabel: "فيديوهات قصيرة",
+                resolution: "1080p 60FPS",
+                specs: "انتقالات سريعة • تصميم صوتي محيطي",
+                artClass: "art-reels",
+                description: "مقطع ريلز ديناميكي مصمم لمنصات التواصل الاجتماعي يجمع بين زوايا التصوير المنخفضة والانتقالات المتزامنة مع الإيقاع الموسيقي."
+            },
+            {
+                id: 4,
+                title: "انعكاسات النيون والمطر",
+                category: "portrait",
+                categoryLabel: "بورتريه سينمائي",
+                resolution: "4K HDR",
+                specs: "50mm Anamorphic • عدسة سينمائية",
+                artClass: "art-neon",
+                description: "لقطة سينمائية بعدسة أنامورفيك تستغل انعكاسات أضواء النيون على الأسفلت المبلل لخلق عمق بصري وأجواء درامية غامضة."
+            },
+            {
+                id: 5,
+                title: "سرعة بلا حدود — حملة رياضية",
+                category: "sports",
+                categoryLabel: "تصاميم رياضية",
+                resolution: "8K PRINT",
+                specs: "تصحيح ألوان متقدم • حدة فائقة",
+                artClass: "art-cyber",
+                description: "هوية بصرية متكاملة لحملة رياضية شبابية، مع التركيز على إبراز تفاصيل الحركة والعضلات بإضاءة جانبية عالية التباين."
+            },
+            {
+                id: 6,
+                title: "كواليس صناعة المشهد",
+                category: "reels",
+                categoryLabel: "فيديوهات قصيرة",
+                resolution: "4K VERTICAL",
+                specs: "Color Grading • قبل وبعد",
+                artClass: "art-cinema",
+                description: "فيديو قصير يستعرض مراحل تحويل اللقطة الخام (Log Footage) إلى مشهد سينمائي متكامل باستخدام ملفات الألوان الخاصة بالإستوديو."
+            }
+        ];
 
+        // دالة عرض بطاقات معرض الأعمال
+        function renderPortfolio(filter = 'all') {
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = filter === 'all' 
+                ? portfolioItems 
+                : portfolioItems.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article onclick="openLightbox(${item.id})" 
+                    class="group cursor-pointer glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-white/25 transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    
+                    <!-- المعاينة البصرية الفنية -->
+                    <div class="relative h-56 ${item.artClass} overflow-hidden flex items-center justify-center p-6">
+                        <!-- شبكة خفيفة فوق التصميم -->
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"></div>
+                        
+                        <!-- شارة الدقة -->
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-[11px] font-mono font-bold text-white border border-white/15">
+                            ${item.resolution}
+                        </span>
+
+                        <!-- أيقونة تعبيرية هندسية -->
+                        <div class="relative z-10 w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+                            ${getCategoryIcon(item.category)}
+                        </div>
+
+                        <!-- تلميح المعاينة عند التمرير -->
+                        <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1 rounded-lg bg-black/80 text-xs font-bold text-white">
+                            اضغط للمعاينة ↗
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل البطاقة -->
+                    <div class="p-5">
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="font-bold accent-text">${item.categoryLabel}</span>
+                            <span class="text-gray-500 font-mono text-[11px]">${item.specs.split('•')[0]}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors mb-1.5">${item.title}</h3>
+                        <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed">${item.description}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function getCategoryIcon(category) {
+            if (category === 'portrait') {
+                return `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+            } else if (category === 'sports') {
+                return `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`;
+            } else {
+                return `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+        }
+
+        // فلترة المعرض وتحديث حالة الأزرار
+        function filterPortfolio(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('accent-bg', 'text-gray-950');
+                btn.classList.add('bg-white/5', 'text-gray-300');
+            });
+            btnElement.classList.remove('bg-white/5', 'text-gray-300');
+            btnElement.classList.add('accent-bg', 'text-gray-950');
+            renderPortfolio(category);
+        }
+
+        // فتح وإغلاق نافذة المعاينة المكبرة (Lightbox)
+        function openLightbox(id) {
+            const item = portfolioItems.find(p => p.id === id);
+            if (!item) return;
+
+            const modal = document.getElementById('lightbox-modal');
+            const visual = document.getElementById('lightbox-visual');
+            visual.className = `h-64 sm:h-80 w-full relative flex items-center justify-center p-6 ${item.artClass}`;
+            
+            document.getElementById('lightbox-badge').textContent = item.resolution;
+            document.getElementById('lightbox-category').textContent = item.categoryLabel;
+            document.getElementById('lightbox-specs').textContent = item.specs;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.description;
+            document.getElementById('lightbox-art-icon').innerHTML = `
+                <div class="w-24 h-24 rounded-3xl bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center">
+                    ${getCategoryIcon(item.category)}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 2. تبديل الإضاءة السينمائية (Golden Amber vs Cool Cyan)
+        let currentTheme = 'amber';
+        function toggleAccentTheme() {
+            const root = document.documentElement;
+            const dot = document.getElementById('theme-dot');
+            const label = document.getElementById('theme-label');
+
+            if (currentTheme === 'amber') {
+                currentTheme = 'cyan';
+                root.setAttribute('data-theme', 'cyan');
+                dot.className = 'w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4]';
+                label.textContent = 'أزرق سماوي';
+                showToast('تم التبديل إلى الإضاءة السماوية الباردة (Cool Cyan)');
+            } else {
+                currentTheme = 'amber';
+                root.removeAttribute('data-theme');
+                dot.className = 'w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b]';
+                label.textContent = 'ذهبي دافئ';
+                showToast('تم التبديل إلى الإضاءة الذهبية الدافئة (Golden Amber)');
+            }
+        }
+
+        // 3. مختبر التعديل السينمائي (Cinematic Color & Contrast Lab)
+        function updateColorLab() {
+            const contrast = document.getElementById('slider-contrast').value;
+            const warmth = document.getElementById('slider-warmth').value;
+            const cool = document.getElementById('slider-cool').value;
+            const sharpness = document.getElementById('slider-sharpness').value;
+
+            // تحديث الأرقام المعروضة
+            document.getElementById('val-contrast').textContent = `${contrast}%`;
+            document.getElementById('val-warmth').textContent = `+${warmth}%`;
+            document.getElementById('val-cool').textContent = `${cool}%`;
+            document.getElementById('val-sharpness').textContent = `${sharpness}%`;
+
+            // تطبيق الفلاتر الحية على المشهد
+            const canvas = document.getElementById('lab-preview-canvas');
+            const overlay = document.getElementById('lab-color-overlay');
+
+            // حساب درجة التشبع والدفء والبرودة
+            const sepiaVal = warmth * 0.45;
+            const hueRotateVal = -(cool * 0.6);
+            canvas.style.filter = `contrast(${contrast}%) saturate(${sharpness}%) sepia(${sepiaVal}%) hue-rotate(${hueRotateVal}deg)`;
+
+            // مزج طبقة الإضاءة الدافئة والظلال الباردة
+            const warmAlpha = (warmth / 100) * 0.45;
+            const coolAlpha = (cool / 100) * 0.55;
+            overlay.style.background = `linear-gradient(135deg, rgba(245, 158, 11, ${warmAlpha}) 0%, rgba(6, 182, 212, ${coolAlpha}) 100%)`;
+        }
+
+        function applyPreset(contrast, warmth, cool, sharpness, name) {
+            document.getElementById('slider-contrast').value = contrast;
+            document.getElementById('slider-warmth').value = warmth;
+            document.getElementById('slider-cool').value = cool;
+            document.getElementById('slider-sharpness').value = sharpness;
+            document.getElementById('lab-status-badge').textContent = `قالب مفعّل: ${name}`;
+            updateColorLab();
+            showToast(`تم تطبيق قالب "${name}" بنجاح`);
+        }
+
+        function resetColorLab() {
+            applyPreset(115, 20, 10, 120, 'إضاءة ذهبية متوازنة');
+        }
+
+        function copyColorPreset() {
+            const contrast = document.getElementById('slider-contrast').value;
+            const warmth = document.getElementById('slider-warmth').value;
+            const cool = document.getElementById('slider-cool').value;
+            const sharpness = document.getElementById('slider-sharpness').value;
+
+            const textToCopy = `STUDIO X7 Preset | Contrast: ${contrast}%, Warmth: +${warmth}%, Cool Shadow: ${cool}%, Sharpness: ${sharpness}%`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('تم نسخ إعدادات الألوان السينمائية إلى الحافظة!');
+        }
+
+        // 4. مخطط النشر الذكي (Content Schedule & Engagement Planner)
+        let scheduleTasks = [
+            { id: 1, title: "نشر بورتريه الغروب الذهبي مع مقارنة قبل وبعد التعديل", time: "20:30 • ذروة المساء 🔥", done: true },
+            { id: 2, title: "رفع ريلز كواليس تصحيح الألوان السينمائية (15 ثانية)", time: "21:45 • تفاعل ليلي ✨", done: false },
+            { id: 3, title: "مشاركة بوستر المباراة النهائية بدقة 4K", time: "17:00 • فترة العصر ⚡", done: false }
+        ];
+
+        function renderSchedule() {
+            const list = document.getElementById('schedule-list');
+            const progressEl = document.getElementById('planner-progress');
+            
+            const doneCount = scheduleTasks.filter(t => t.done).length;
+            progressEl.textContent = `${doneCount} / ${scheduleTasks.length}`;
+
+            if (scheduleTasks.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">لا توجد منشورات مجدولة حاليًا. أضف فكرتك الأولى أعلاه!</div>`;
+                return;
+            }
+
+            list.innerHTML = scheduleTasks.map(task => `
+                <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-all">
+                    <div class="flex items-center gap-3.5 cursor-pointer flex-1" onclick="toggleScheduleTask(${task.id})">
+                        <div class="w-6 h-6 rounded-lg flex items-center justify-center border transition-all ${task.done ? 'accent-bg border-transparent text-gray-950 font-black' : 'border-white/25 bg-black/40'}">
+                            ${task.done ? '✓' : ''}
+                        </div>
+                        <div>
+                            <p class="text-sm sm:text-base font-bold ${task.done ? 'line-through text-gray-500' : 'text-gray-100'}">${task.title}</p>
+                            <span class="inline-block mt-1 text-xs font-medium accent-text">${task.time}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteScheduleTask(${task.id})" class="p-2 rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-colors" title="حذف">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addScheduleItem(e) {
+            e.preventDefault();
+            const titleInput = document.getElementById('post-title-input');
+            const timeSelect = document.getElementById('post-time-select');
+            
+            if (!titleInput.value.trim()) return;
+
+            scheduleTasks.unshift({
+                id: Date.now(),
+                title: titleInput.value.trim(),
+                time: timeSelect.value,
+                done: false
+            });
+
+            titleInput.value = '';
+            renderSchedule();
+            showToast('تمت إضافة المنشور إلى جدول الذروة بنجاح');
+        }
+
+        function toggleScheduleTask(id) {
+            scheduleTasks = scheduleTasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+            renderSchedule();
+        }
+
+        function deleteScheduleTask(id) {
+            scheduleTasks = scheduleTasks.filter(t => t.id !== id);
+            renderSchedule();
+            showToast('تم حذف العنصر من المخطط');
+        }
+
+        // 5. التحكم في القوائم والنوافذ المنبثقة والإشعارات
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            closeContactModal();
+            e.target.reset();
+            showToast('تم استلام رسالتك بنجاح! سنتواصل معك قريبًا.');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'glass-panel px-4 py-3 rounded-xl border accent-border text-white text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full accent-bg"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPortfolio('all');
+            updateColorLab();
+            renderSchedule();
+        });
+    </script>
 </body>
 </html>
